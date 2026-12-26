@@ -1,0 +1,16 @@
+{
+  "name": "Calabroni MTB",
+  "short_name": "Calabroni",
+  "description": "La gara a punti 2027 dei Calabroni MTB",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fefdf9",
+  "theme_color": "#fefdf9",
+  "icons": [
+    { "src": "icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icona-android.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
