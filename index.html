@@ -39,8 +39,22 @@ var APP = "https://script.google.com/macros/s/AKfycbyDI7oApc7r3l817dOdwNkAcqbU48
 var g = function (i) { return document.getElementById(i); };
 g("diretto").href = APP;
 var lento = setTimeout(function () { g("msg").textContent = "Ci mette più del solito. Controlla la connessione, oppure:"; g("diretto").hidden = false; }, 12000);
-g("app").addEventListener("load", function () { if (!g("app").src) return; clearTimeout(lento); g("attesa").hidden = true; });
+var caricata = 0, occupata = false;
+g("app").addEventListener("load", function () { if (!g("app").src) return; clearTimeout(lento); caricata = Date.now(); g("attesa").hidden = true; });
 g("app").src = APP;
+
+/* L'app avvisa quando qualcuno sta scrivendo: in quel caso non si ricarica */
+addEventListener("message", function (e) {
+  if (!/\.googleusercontent\.com$/.test(e.origin)) return;
+  if (e.data === "calabroni-occupata") occupata = true;
+  if (e.data === "calabroni-libera") occupata = false;
+});
+/* Chi torna sull'app dopo mezz'ora trova l'ultima versione */
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden || occupata || !caricata || !navigator.onLine || Date.now() - caricata < 30 * 60000) return;
+  caricata = 0; g("msg").textContent = "Aggiorno l'app…"; g("attesa").hidden = false; g("app").src = APP;
+  lento = setTimeout(function () { g("msg").textContent = "Ci mette più del solito. Controlla la connessione, oppure:"; g("diretto").hidden = false; }, 12000);
+});
 
 /* Invito a mettere l'icona sulla Home */
 var chiuso = false; try { chiuso = localStorage.getItem("calabroni-home") === "no"; } catch (e) {}
